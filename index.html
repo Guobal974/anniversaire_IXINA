@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Roulette IXINA – 17 ans</title>
+  <meta name="description" content="Tournez la roue et tentez de gagner un cadeau IXINA pour l'anniversaire de vos 17 ans !">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="Logo IXINA.png">
+
+  <!-- Open Graph – prévisualisation lors du partage du lien -->
+  <meta property="og:type"        content="website">
+  <meta property="og:title"       content="Roulette IXINA – 17 ans 🎉">
+  <meta property="og:description" content="Tournez la roue et tentez de gagner un cadeau IXINA !">
+  <meta property="og:image"       content="Logo IXINA.png">
+  <meta property="og:locale"      content="fr_FR">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       content="Roulette IXINA – 17 ans 🎉">
+  <meta name="twitter:description" content="Tournez la roue et tentez de gagner un cadeau IXINA !">
+  <meta name="twitter:image"       content="Logo IXINA.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Nunito+Sans:wght@900&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue:       #0D4A8C;
+      --blue-dark:  #093870;
+      --blue-light: #1A6AC8;
+      --white:      #FFFFFF;
+      --off-white:  #EEF4FC;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(160deg, var(--blue-dark) 0%, var(--blue) 60%, var(--blue-light) 100%);
+      font-family: 'Nunito', 'Montserrat', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Motif géométrique fond */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,0.04) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(255,255,255,0.04) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    /* Particules */
+    .particles { position: fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:0; }
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      animation: float linear infinite;
+    }
+    .particle.star-shape {
+      border-radius: 0;
+      background: transparent !important;
+      font-size: inherit;
+      line-height: 1;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .particle.zigzag  { animation-name: float-zigzag; }
+    .particle.left    { animation-name: drift-left; }
+    .particle.right   { animation-name: drift-right; }
+    .particle.spin    { animation-name: spin-float; }
+
+    @keyframes float {
+      0%   { transform: translateY(100vh) rotate(0deg); opacity:0; }
+      8%   { opacity:1; }
+      92%  { opacity:1; }
+      100% { transform: translateY(-120px) rotate(720deg); opacity:0; }
+    }
+    @keyframes float-zigzag {
+      0%   { transform: translateY(100vh) translateX(0px) rotate(0deg); opacity:0; }
+      8%   { opacity:1; }
+      25%  { transform: translateY(72vh) translateX(35px) rotate(90deg); }
+      50%  { transform: translateY(48vh) translateX(-35px) rotate(200deg); }
+      75%  { transform: translateY(22vh) translateX(25px) rotate(300deg); }
+      92%  { opacity:1; }
+      100% { transform: translateY(-120px) translateX(0px) rotate(400deg); opacity:0; }
+    }
+    @keyframes drift-left {
+      0%   { transform: translate(0, 100vh) scale(1) rotate(0deg); opacity:0; }
+      8%   { opacity:0.9; }
+      92%  { opacity:0.9; }
+      100% { transform: translate(-90px, -120px) scale(0.5) rotate(-240deg); opacity:0; }
+    }
+    @keyframes drift-right {
+      0%   { transform: translate(0, 100vh) scale(1) rotate(0deg); opacity:0; }
+      8%   { opacity:0.9; }
+      92%  { opacity:0.9; }
+      100% { transform: translate(90px, -120px) scale(0.5) rotate(240deg); opacity:0; }
+    }
+    @keyframes spin-float {
+      0%   { transform: translateY(100vh) rotate(0deg) scale(1); opacity:0; }
+      8%   { opacity:1; }
+      50%  { transform: translateY(48vh) rotate(540deg) scale(1.4); }
+      92%  { opacity:1; }
+      100% { transform: translateY(-120px) rotate(1080deg) scale(0.2); opacity:0; }
+    }
+
+    /* Étoiles fixes scintillantes en arrière-plan */
+    .bg-stars { position: fixed; inset:0; pointer-events:none; z-index:0; }
+    .star-fixed {
+      position: absolute;
+      animation: twinkle ease-in-out infinite;
+      color: rgba(255,255,255,0.7);
+      line-height: 1;
+      user-select: none;
+    }
+    @keyframes twinkle {
+      0%,100% { opacity:0.1; transform:scale(0.8); }
+      50%     { opacity:0.85; transform:scale(1.25); }
+    }
+
+    /* Container principal */
+    .container {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      padding: 20px;
+    }
+
+    /* ── LOGO IXINA ── */
+    .logo-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .ixina-logo-img {
+      height: 160px;
+      width: auto;
+      max-width: 560px;
+    }
+
+    .badge-17 {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.15);
+      border: 1.5px solid rgba(255,255,255,0.35);
+      color: #fff;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 5px 16px;
+      border-radius: 20px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      backdrop-filter: blur(4px);
+    }
+    .badge-17 .dot { width:6px; height:6px; background:#fff; border-radius:50%; opacity:0.7; }
+
+    /* ── ROUE ── */
+    .wheel-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .wheel-glow {
+      position: absolute;
+      width: 620px; height: 620px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, transparent 70%);
+      animation: pulse-glow 2.5s ease-in-out infinite;
+    }
+    @keyframes pulse-glow {
+      0%,100% { transform:scale(1);   opacity:0.6; }
+      50%     { transform:scale(1.08); opacity:1;   }
+    }
+
+    canvas {
+      border-radius: 50%;
+      filter: drop-shadow(0 0 28px rgba(255,255,255,0.2)) drop-shadow(0 8px 32px rgba(0,0,0,0.4));
+      cursor: pointer;
+    }
+
+    /* Flèche */
+    .arrow {
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0; height: 0;
+      border-left: 15px solid transparent;
+      border-right: 15px solid transparent;
+      border-top: 36px solid #fff;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+      z-index: 10;
+      animation: arrow-bob 1.8s ease-in-out infinite;
+    }
+    @keyframes arrow-bob {
+      0%,100% { top:-20px; }
+      50%     { top:-16px; }
+    }
+
+    /* Hub central */
+    .center-hub {
+      position: absolute;
+      width: 106px; height: 106px;
+      background: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 0.55rem;
+      color: var(--blue);
+      text-align: center;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      line-height: 1.3;
+      box-shadow: 0 0 0 5px rgba(255,255,255,0.2), 0 0 20px rgba(0,0,0,0.3);
+      z-index: 10;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .center-hub:hover { transform: scale(1.05); }
+
+    /* ── BOUTON ── */
+    .btn-spin {
+      background: var(--white);
+      color: var(--blue);
+      border: none;
+      padding: 15px 50px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.25);
+    }
+    .btn-spin:hover:not(:disabled) {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 32px rgba(0,0,0,0.35);
+    }
+    .btn-spin:active:not(:disabled) { transform: translateY(0); }
+    .btn-spin:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(9,56,112,0.88);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 100;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.4s;
+      backdrop-filter: blur(8px);
+    }
+    .modal-overlay.show { opacity:1; pointer-events:all; }
+
+    .modal {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 48px 40px 40px;
+      max-width: 420px; width: 90%;
+      text-align: center;
+      opacity: 0;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.4);
+    }
+    .modal-overlay.show .modal {
+      animation: modal-bounce-in 0.65s cubic-bezier(0.175,0.885,0.32,1.275) forwards;
+    }
+
+    /* Logo dans le modal */
+    .modal-logo { margin-bottom: 20px; }
+
+    .modal .confetti-emoji { font-size: 2.8rem; margin-bottom: 8px; display: block; }
+    .modal .win-label {
+      color: var(--blue);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      opacity: 0.7;
+    }
+    .modal .win-prize {
+      color: var(--blue);
+      font-size: 1.7rem;
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 20px;
+    }
+    .modal .win-msg {
+      color: #4a6080;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      margin-bottom: 28px;
+    }
+    .modal .btn-close {
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      padding: 14px 40px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .modal .btn-close:hover { background: var(--blue-dark); transform: translateY(-2px); }
+
+    /* ── CONFETTIS ── */
+    .confetti-container { position:fixed; inset:0; pointer-events:none; z-index:99; overflow:hidden; }
+    .confetto {
+      position:absolute; top:-20px; border-radius:2px;
+      animation: confetti-fall linear forwards;
+    }
+    @keyframes confetti-fall {
+      0%   { transform:translateY(0) rotate(0deg); opacity:1; }
+      100% { transform:translateY(110vh) rotate(720deg); opacity:0; }
+    }
+
+    /* ── ANIMATIONS EXPLOSIVES ── */
+    @keyframes modal-bounce-in {
+      0%   { transform: scale(0.3) translateY(80px); opacity: 0; }
+      55%  { transform: scale(1.09) translateY(-12px); opacity: 1; }
+      75%  { transform: scale(0.96) translateY(5px); }
+      90%  { transform: scale(1.03) translateY(-2px); }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    @keyframes prize-pop {
+      0%   { transform: scale(0.1) rotate(-15deg); opacity: 0; }
+      50%  { transform: scale(1.22) rotate(5deg); opacity: 1; }
+      70%  { transform: scale(0.93) rotate(-3deg); }
+      88%  { transform: scale(1.07) rotate(1deg); }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    @keyframes emoji-celebrate {
+      0%   { transform: scale(0) rotate(-360deg); opacity: 0; }
+      50%  { transform: scale(1.6) rotate(25deg); opacity: 1; }
+      70%  { transform: scale(0.88) rotate(-8deg); }
+      88%  { transform: scale(1.14) rotate(4deg); }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    @keyframes label-slide-up {
+      0%   { transform: translateY(22px); opacity: 0; }
+      100% { transform: translateY(0);    opacity: 0.7; }
+    }
+    @keyframes flash-in-out {
+      0%   { opacity: 0; }
+      12%  { opacity: 0.85; }
+      100% { opacity: 0; }
+    }
+    @keyframes burst-out {
+      0%   { transform: translate(0,0) scale(1.2); opacity: 1; }
+      75%  { opacity: 0.9; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+    }
+    @keyframes star-appear {
+      0%   { transform: scale(0) rotate(-90deg); opacity: 0; }
+      35%  { transform: scale(1.5) rotate(15deg); opacity: 1; }
+      100% { transform: scale(0) rotate(220deg); opacity: 0; }
+    }
+    @keyframes confetti-ribbon {
+      0%   { transform: translateY(0) rotate(0deg) scaleX(1); opacity: 1; }
+      49%  { transform: translateY(55vh) rotate(360deg) scaleX(1); }
+      50%  { transform: translateY(55vh) rotate(360deg) scaleX(-1); }
+      100% { transform: translateY(110vh) rotate(720deg) scaleX(-1); opacity: 0; }
+    }
+    .flash-screen {
+      position: fixed; inset: 0;
+      background: rgba(255,255,255,0.82);
+      pointer-events: none;
+      z-index: 300;
+      animation: flash-in-out 0.5s ease-out forwards;
+    }
+    .burst-particle {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 250;
+      animation: burst-out var(--dur) cubic-bezier(0.2,0.8,0.35,1) forwards;
+    }
+    .star-burst {
+      position: fixed;
+      pointer-events: none;
+      z-index: 250;
+      line-height: 1;
+      animation: star-appear var(--dur) ease-out forwards;
+    }
+    .modal-overlay.show .confetti-emoji {
+      animation: emoji-celebrate 0.85s cubic-bezier(0.175,0.885,0.32,1.275) 0.2s both;
+    }
+    .modal-overlay.show .win-prize {
+      animation: prize-pop 0.75s cubic-bezier(0.175,0.885,0.32,1.275) 0.38s both;
+    }
+    .modal-overlay.show .win-label {
+      animation: label-slide-up 0.45s ease-out 0.6s both;
+    }
+    /* Logo hero dans le header */
+    .logo-pill-hero {
+      background: var(--blue);
+      padding: 16px 42px 18px;
+      border-radius: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }
+
+    /* Footer */
+    .footer-note {
+      color: rgba(255,255,255,0.35);
+      font-size: 0.68rem;
+      letter-spacing: 1px;
+      text-align: center;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-stars" id="bgStars"></div>
+  <div class="particles" id="particles"></div>
+  <div class="confetti-container" id="confettiContainer"></div>
+
+  <!-- Modal résultat -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <span class="confetti-emoji" id="modalEmoji">🎉</span>
+      <div class="win-label">Félicitations !</div>
+      <div class="win-prize" id="modalPrize">Pose offerte</div>
+      <div class="win-msg" id="modalMsg">Présentez cette page à votre conseiller IXINA pour bénéficier de votre cadeau.</div>
+      <button class="btn-close" onclick="closeModal()">Super, merci !</button>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- Logo IXINA -->
+    <div class="logo-wrapper">
+      <img src="Logo IXINA.png" alt="IXINA" class="ixina-logo-img">
+      <div class="badge-17">
+        <span class="dot"></span>
+        Fête ses 17 ans
+        <span class="dot"></span>
+      </div>
+    </div>
+
+    <!-- Roue -->
+    <div class="wheel-wrapper">
+      <div class="wheel-glow"></div>
+      <div class="arrow"></div>
+      <canvas id="wheelCanvas" width="560" height="560"></canvas>
+      <div class="center-hub" id="centerHub" onclick="spin()">TENTER<br>MA<br>CHANCE</div>
+    </div>
+
+    <!-- Bouton -->
+    <button class="btn-spin" id="btnSpin" onclick="spin()">Tourner la roue</button>
+
+    <div class="footer-note">Offre valable en magasin IXINA du 01/04/26 au 30/04/2026 &mdash; 1 participation par client sous condition d'achat d'une cuisine d'une valeur de 5900€ minimum
+    </div>
+  </div>
+
+<script>
+  // ─── CHARTE GRAPHIQUE IXINA ──────────────────────────────────────────────────
+  const BLUE       = '#0D4A8C';
+  const BLUE_DARK  = '#093870';
+  const BLUE_MID   = '#1460B0';
+  const WHITE      = '#FFFFFF';
+  const OFF_WHITE  = '#EEF4FC';
+
+  // ─── PRIZES ─────────────────────────────────────────────────────────────────
+  const PRIZES = [
+    { label: "REMISE\n-1 000 €",          color: BLUE_MID,  textColor: WHITE,     weight: 3 },
+    { label: "POSE\nOFFERTE",              color: BLUE,      textColor: WHITE,     weight: 1 },
+    { label: "RETENTE\nTA CHANCE !",         color: WHITE,     textColor: BLUE,      weight: 2 },
+    { label: "4 ÉLECTROS\nOFFERTS",        color: BLUE_DARK, textColor: WHITE,     weight: 1 },
+    { label: "MEUBLE\nCOMPLÉM.\nOFFERT",  color: OFF_WHITE, textColor: BLUE_DARK, weight: 2 },
+  ];
+
+  const WIN_MESSAGES = {
+    "REMISE\n-1 000 €":         "Bénéficiez d'une remise de 1 000 € sur votre cuisine IXINA ! Présentez cette page à votre conseiller IXINA.",
+    "POSE\nOFFERTE":             "La pose de votre cuisine est entièrement offerte ! Contactez votre conseiller IXINA pour en profiter.",
+    "CÉRAMIQUE\nOFFERTE":        "Votre plan de travail en céramique est offert ! Une exclusivité pour nos 17 ans. Présentez cette page à votre conseiller.",
+    "4 ÉLECTROS\nOFFERTS":       "Vos 4 appareils électroménagers sont offerts pour l'achat de votre cuisine IXINA. Profitez-en !",
+    "MEUBLE\nCOMPLÉM.\nOFFERT":  "Un complément de meuble est offert avec votre cuisine IXINA ! Présentez cette page à votre conseiller.",
+  };
+  const EMOJIS = {
+    "REMISE\n-1 000 €":         "💰",
+    "POSE\nOFFERTE":             "🔧",
+    "RETENTE\nTA CHANCE !":      "🔄",
+    "4 ÉLECTROS\nOFFERTS":       "🏆",
+    "MEUBLE\nCOMPLÉM.\nOFFERT":  "🛋️",
+  };
+
+  // ─── CANVAS ──────────────────────────────────────────────────────────────────
+  const canvas = document.getElementById('wheelCanvas');
+  const ctx    = canvas.getContext('2d');
+  const NUM    = PRIZES.length;
+  const ARC    = (2 * Math.PI) / NUM;
+  const CX     = canvas.width  / 2;
+  const CY     = canvas.height / 2;
+  const R      = CX - 8;
+
+  let currentAngle = 0;
+  let isSpinning   = false;
+
+  // ─── DESSIN ──────────────────────────────────────────────────────────────────
+  function drawWheel(angle) {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Secteurs
+    for (let i = 0; i < NUM; i++) {
+      const start  = angle + i * ARC;
+      const end    = start + ARC;
+      const prize  = PRIZES[i];
+
+      ctx.beginPath();
+      ctx.moveTo(CX, CY);
+      ctx.arc(CX, CY, R, start, end);
+      ctx.closePath();
+      ctx.fillStyle = prize.color;
+      ctx.fill();
+
+      // Séparateur fin
+      ctx.strokeStyle = 'rgba(13,74,140,0.25)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+
+    // Bordure extérieure blanche
+    ctx.beginPath();
+    ctx.arc(CX, CY, R, 0, 2 * Math.PI);
+    ctx.strokeStyle = 'rgba(255,255,255,0.8)';
+    ctx.lineWidth = 5;
+    ctx.stroke();
+
+    // Anneau décoratif intérieur
+    ctx.beginPath();
+    ctx.arc(CX, CY, R - 20, 0, 2 * Math.PI);
+    ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    // Texte des secteurs
+    for (let i = 0; i < NUM; i++) {
+      const start = angle + i * ARC;
+      const mid   = start + ARC / 2;
+      const prize = PRIZES[i];
+
+      ctx.save();
+      ctx.translate(CX, CY);
+      ctx.rotate(mid);
+
+      const lines    = prize.label.split('\n');
+      const maxLen   = Math.max(...lines.map(l => l.length));
+      const fontSize = lines.length >= 3 ? 14 : (maxLen > 8 ? 16 : 17);
+
+      ctx.font         = `900 ${fontSize}px Nunito, Montserrat, sans-serif`;
+      ctx.fillStyle    = prize.textColor;
+      ctx.textAlign    = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.shadowColor  = prize.color === WHITE || prize.color === OFF_WHITE
+                         ? 'rgba(0,0,0,0.15)' : 'rgba(0,0,0,0.3)';
+      ctx.shadowBlur   = 3;
+
+      const lineH  = fontSize + 5;
+      const totalH = lines.length * lineH;
+      const startY = -(totalH / 2) + lineH / 2;
+      const textX  = Math.round((56 + R) / 2) + 8; // centré dans le secteur
+
+      lines.forEach((line, j) => {
+        ctx.fillText(line, textX, startY + j * lineH);
+      });
+
+      ctx.restore();
+    }
+
+    // Hub central (fond blanc pour masquer les traits)
+    ctx.beginPath();
+    ctx.arc(CX, CY, 56, 0, 2 * Math.PI);
+    ctx.fillStyle = WHITE;
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(13,74,140,0.2)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  }
+
+  // ─── SPIN ─────────────────────────────────────────────────────────────────────
+  function getRandomPrizeIndex() {
+    const total = PRIZES.reduce((s, p) => s + p.weight, 0);
+    let r = Math.random() * total;
+    for (let i = 0; i < PRIZES.length; i++) {
+      r -= PRIZES[i].weight;
+      if (r <= 0) return i;
+    }
+    return PRIZES.length - 1;
+  }
+
+  function spin() {
+    if (isSpinning) return;
+    isSpinning = true;
+
+    document.getElementById('btnSpin').disabled              = true;
+    document.getElementById('centerHub').style.pointerEvents = 'none';
+
+    const winIndex = getRandomPrizeIndex();
+
+    // L'aiguille est en haut (−π/2). On veut que le milieu du secteur gagnant
+    // soit exactement sous l'aiguille à la fin du spin.
+    // Condition : currentAngle + winIndex*ARC + ARC/2 ≡ −π/2  (mod 2π)
+    const endAngle = -Math.PI / 2 - (winIndex * ARC + ARC / 2);
+
+    // Delta positif (rotation vers l'avant) depuis la position actuelle
+    let delta = endAngle - currentAngle;
+    delta = ((delta % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+
+    // On ajoute au moins 5 tours complets pour un beau spin
+    delta += (5 + Math.floor(Math.random() * 4)) * 2 * Math.PI;
+
+    const duration   = 5200 + Math.random() * 1400;
+    const startAngle = currentAngle;
+    const startTime  = performance.now();
+
+    playWhoosh();
+
+    function easeOut(t) { return 1 - Math.pow(1 - t, 4); }
+
+    let lastTickSector = Math.floor(currentAngle / ARC);
+
+    function animate(now) {
+      const t      = Math.min((now - startTime) / duration, 1);
+      currentAngle = startAngle + delta * easeOut(t);
+      drawWheel(currentAngle);
+
+      // Tick à chaque passage de secteur, volume proportionnel à la vitesse
+      const sector = Math.floor(currentAngle / ARC);
+      if (sector !== lastTickSector) {
+        lastTickSector = sector;
+        playTick(0.55 * (1 - easeOut(t)) + 0.1);
+      }
+
+      if (t < 1) {
+        requestAnimationFrame(animate);
+      } else {
+        currentAngle = startAngle + delta;
+        drawWheel(currentAngle);
+        isSpinning = false;
+        setTimeout(() => showResult(PRIZES[winIndex]), 400);
+      }
+    }
+
+    requestAnimationFrame(animate);
+  }
+
+  // ─── RÉSULTAT ────────────────────────────────────────────────────────────────
+  function showResult(prize) {
+    document.getElementById('modalPrize').textContent = prize.label.replace(/\n/g, ' ');
+    document.getElementById('modalMsg').textContent   = WIN_MESSAGES[prize.label] || '';
+    document.getElementById('modalEmoji').textContent = EMOJIS[prize.label] || '🎉';
+    document.getElementById('modalOverlay').classList.add('show');
+    if (prize.label === "RETENTE\nTA CHANCE !") playTryAgain();
+    else playWin();
+    flashScreen();
+    launchConfetti();
+    setTimeout(() => launchFireworks(), 120);
+    setTimeout(() => launchFireworks(), 580);
+    setTimeout(() => launchFireworks(), 1050);
+  }
+
+  // ─── FLASH ÉCRAN ─────────────────────────────────────────────────────────────
+  function flashScreen() {
+    const el = document.createElement('div');
+    el.className = 'flash-screen';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 600);
+  }
+
+  // ─── FEUX D'ARTIFICE ─────────────────────────────────────────────────────────
+  function launchFireworkAt(x, y) {
+    const cont = document.getElementById('confettiContainer');
+    const colors = ['#FFD700','#FF6B6B','#FF8C00','#FFFFFF','#4ECDC4','#A8E6CF','#FF69B4','#DDA0DD','#87CEEB','#FFA07A'];
+    const stars  = ['⭐','✨','💫','🌟','🎊','🎉','🎈'];
+
+    for (let i = 0; i < 24; i++) {
+      const el    = document.createElement('div');
+      el.className = 'burst-particle';
+      const angle = (i / 24) * Math.PI * 2 + (Math.random() - 0.5) * 0.35;
+      const dist  = 65 + Math.random() * 115;
+      const tx    = Math.cos(angle) * dist;
+      const ty    = Math.sin(angle) * dist - 25;
+      const size  = 7 + Math.random() * 10;
+      const dur   = (0.5 + Math.random() * 0.55) + 's';
+      el.style.cssText = `left:${x}px;top:${y}px;width:${size}px;height:${size}px;`
+        + `background:${colors[Math.floor(Math.random()*colors.length)]};`
+        + `--tx:${tx}px;--ty:${ty}px;--dur:${dur};`
+        + `margin-left:${-size/2}px;margin-top:${-size/2}px;`;
+      cont.appendChild(el);
+      setTimeout(() => el.remove(), 1400);
+    }
+
+    for (let i = 0; i < 6; i++) {
+      const el    = document.createElement('div');
+      el.className = 'star-burst';
+      const angle = Math.random() * Math.PI * 2;
+      const dist  = 45 + Math.random() * 105;
+      const dur   = (0.55 + Math.random() * 0.7) + 's';
+      const fs    = 18 + Math.random() * 14;
+      el.style.cssText = `left:${x + Math.cos(angle)*dist}px;top:${y + Math.sin(angle)*dist}px;font-size:${fs}px;--dur:${dur};`;
+      el.textContent   = stars[Math.floor(Math.random() * stars.length)];
+      cont.appendChild(el);
+      setTimeout(() => el.remove(), 1600);
+    }
+  }
+
+  function launchFireworks() {
+    const W = window.innerWidth, H = window.innerHeight;
+    const spots = [
+      [W*0.18, H*0.27], [W*0.82, H*0.27],
+      [W*0.50, H*0.33], [W*0.10, H*0.62],
+      [W*0.90, H*0.62], [W*0.34, H*0.18],
+      [W*0.66, H*0.18],
+    ];
+    spots.forEach(([x, y], i) => {
+      setTimeout(() => launchFireworkAt(
+        x + (Math.random()-0.5)*90,
+        y + (Math.random()-0.5)*60
+      ), i * 105);
+    });
+  }
+
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('show');
+    document.getElementById('confettiContainer').innerHTML = '';
+    setTimeout(() => {
+      document.getElementById('btnSpin').disabled = false;
+      document.getElementById('centerHub').style.pointerEvents = 'auto';
+    }, 300);
+  }
+
+  // ─── CONFETTIS ───────────────────────────────────────────────────────────────
+  function launchConfetti() {
+    const cont   = document.getElementById('confettiContainer');
+    cont.innerHTML = '';
+    const colors = [BLUE, WHITE, '#1A6AC8', '#5B9BD5', '#EEF4FC', '#093870'];
+    for (let i = 0; i < 130; i++) {
+      const el = document.createElement('div');
+      el.className = 'confetto';
+      el.style.left              = Math.random() * 100 + 'vw';
+      el.style.background        = colors[Math.floor(Math.random() * colors.length)];
+      el.style.width             = (6 + Math.random() * 8) + 'px';
+      el.style.height            = (6 + Math.random() * 8) + 'px';
+      el.style.borderRadius      = Math.random() > 0.5 ? '50%' : '2px';
+      el.style.animationDuration = (2.2 + Math.random() * 2.5) + 's';
+      el.style.animationDelay    = (Math.random() * 1.5) + 's';
+      cont.appendChild(el);
+    }
+  }
+
+  // ─── AUDIO (Web Audio API – aucun fichier externe) ───────────────────────────
+  let audioCtx = null;
+  function getAC() {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    return audioCtx;
+  }
+
+  // Clic mécanique de la roue
+  function playTick(volume) {
+    try {
+      const ac  = getAC();
+      const len = Math.floor(ac.sampleRate * 0.025);
+      const buf = ac.createBuffer(1, len, ac.sampleRate);
+      const d   = buf.getChannelData(0);
+      for (let i = 0; i < len; i++)
+        d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 10);
+      const src = ac.createBufferSource();
+      src.buffer = buf;
+      const g = ac.createGain();
+      g.gain.value = Math.max(0.08, Math.min(volume, 0.55));
+      src.connect(g); g.connect(ac.destination);
+      src.start();
+    } catch(e) {}
+  }
+
+  // Whoosh au lancement du spin
+  function playWhoosh() {
+    try {
+      const ac  = getAC();
+      const osc = ac.createOscillator();
+      const g   = ac.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(180, ac.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(60, ac.currentTime + 0.5);
+      g.gain.setValueAtTime(0.18, ac.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.5);
+      osc.connect(g); g.connect(ac.destination);
+      osc.start(); osc.stop(ac.currentTime + 0.5);
+    } catch(e) {}
+  }
+
+  // Fanfare de victoire
+  function playWin() {
+    try {
+      const ac    = getAC();
+      const notes = [523.25, 659.25, 783.99, 1046.50, 1318.51];
+      const durs  = [0.12,   0.12,   0.12,   0.25,    0.55  ];
+      let t = ac.currentTime + 0.08;
+      notes.forEach((freq, i) => {
+        ['sine','triangle'].forEach(type => {
+          const osc = ac.createOscillator();
+          const g   = ac.createGain();
+          osc.type = type;
+          osc.frequency.value = freq;
+          g.gain.setValueAtTime(0, t);
+          g.gain.linearRampToValueAtTime(type === 'sine' ? 0.3 : 0.12, t + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.001, t + durs[i]);
+          osc.connect(g); g.connect(ac.destination);
+          osc.start(t); osc.stop(t + durs[i] + 0.02);
+        });
+        t += durs[i] * 0.65;
+      });
+    } catch(e) {}
+  }
+
+  // Son "retente ta chance" – deux notes descendantes
+  function playTryAgain() {
+    try {
+      const ac = getAC();
+      [[440, 0], [330, 0.22]].forEach(([freq, delay]) => {
+        const osc = ac.createOscillator();
+        const g   = ac.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        const t = ac.currentTime + delay;
+        g.gain.setValueAtTime(0.25, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+        osc.connect(g); g.connect(ac.destination);
+        osc.start(t); osc.stop(t + 0.38);
+      });
+    } catch(e) {}
+  }
+
+  // ─── PARTICULES & ÉTOILES ────────────────────────────────────────────────────
+  (function() {
+    const cont   = document.getElementById('particles');
+    const colors = [
+      'rgba(255,255,255,0.55)', 'rgba(255,220,80,0.55)',
+      'rgba(126,207,255,0.5)', 'rgba(255,180,100,0.45)',
+      'rgba(200,230,255,0.5)', 'rgba(255,255,160,0.5)',
+    ];
+    const motions = ['', 'zigzag', 'left', 'right', 'spin'];
+    const shapes  = ['✦', '★', '◆', '✧', '●'];
+
+    for (let i = 0; i < 55; i++) {
+      const p   = document.createElement('div');
+      const isStar = Math.random() > 0.55;
+      const motion = motions[Math.floor(Math.random() * motions.length)];
+      p.className  = 'particle' + (motion ? ' ' + motion : '') + (isStar ? ' star-shape' : '');
+
+      if (isStar) {
+        const sz = 10 + Math.random() * 18;
+        p.style.fontSize = sz + 'px';
+        p.style.color    = colors[Math.floor(Math.random() * colors.length)];
+        p.textContent    = shapes[Math.floor(Math.random() * shapes.length)];
+        p.style.width    = sz + 'px';
+        p.style.height   = sz + 'px';
+      } else {
+        const sz = 3 + Math.random() * 7;
+        p.style.width  = sz + 'px';
+        p.style.height = sz + 'px';
+        p.style.background = colors[Math.floor(Math.random() * colors.length)];
+      }
+
+      p.style.left              = Math.random() * 100 + 'vw';
+      p.style.bottom            = '-20px';
+      p.style.animationDuration = (7 + Math.random() * 14) + 's';
+      p.style.animationDelay    = (Math.random() * 12) + 's';
+      cont.appendChild(p);
+    }
+
+    // Étoiles fixes scintillantes
+    const bgStars = document.getElementById('bgStars');
+    const starGlyphs = ['✦', '✧', '★', '·', '✸', '✺'];
+    for (let i = 0; i < 40; i++) {
+      const s   = document.createElement('span');
+      s.className = 'star-fixed';
+      const sz  = 8 + Math.random() * 20;
+      s.style.fontSize         = sz + 'px';
+      s.style.left             = Math.random() * 98 + 'vw';
+      s.style.top              = Math.random() * 96 + 'vh';
+      s.style.animationDuration = (2 + Math.random() * 4) + 's';
+      s.style.animationDelay   = (Math.random() * 5) + 's';
+      s.textContent = starGlyphs[Math.floor(Math.random() * starGlyphs.length)];
+      bgStars.appendChild(s);
+    }
+  })();
+
+  // ─── INIT ────────────────────────────────────────────────────────────────────
+  drawWheel(0);
+</script>
+</body>
+</html>
